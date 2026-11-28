@@ -1,8 +1,4 @@
-"""Lesson 4: alert rules, fire once / clear once, Telegram + email.
 
-Secrets come from environment variables (GitHub Actions secrets), not Colab's userdata.
-If a secret is missing, that channel is skipped instead of crashing the run.
-"""
 import json
 import os
 import smtplib
