@@ -242,7 +242,8 @@ function render(D) {
   }
 
   /* ---------- KPIs (follow the comparison switch) ---------- */
-  const emptyRule = D.rules.find(r => r.metric === "pct_empty");
+  const emptyRule = D.rules.find(r => r.metric === "pct_empty" && (!r.area || r.area === "All London"));
+  const emptyThresh = emptyRule && Number.isFinite(+emptyRule.threshold) ? +emptyRule.threshold : null;
   const CLAB = {yesterday: "yesterday", last_week: "last week", last_month: "last month"};
   let cmpKey = "yesterday";
   const renderKpis = () => {
@@ -359,10 +360,10 @@ function render(D) {
   const pts = (rows, f) => rows.map(r => [hours(r.time), f(r)]);
   const drawTrend = () => {
     const today = pts(D.day.today, r => r.pct_empty), other = pts(D.day[cmpKey], r => r.pct_empty);
-    const top = Math.max(20, ...today.map(p => p[1]), ...other.map(p => p[1]), emptyRule ? emptyRule.threshold : 0);
+    const top = Math.max(20, ...today.map(p => p[1]), ...other.map(p => p[1]), emptyThresh ?? 0);
     const ymax = Math.ceil(top / 5) * 5;
     lineChart($("trend"), $("ttip"), [{pts: today, c: "var(--red)", w: 2.2, name: "Today", dot: true}, {pts: other, c: "var(--grey)", w: 1.5, name: CMP[cmpKey]}],
-      {ymax, ticks: Array.from({length: ymax / 5 + 1}, (_, i) => i * 5), fmt: v => v + "%", fmt2: v => v.toFixed(1) + "%", thresh: emptyRule ? emptyRule.threshold : null});
+      {ymax, ticks: Array.from({length: ymax / 5 + 1}, (_, i) => i * 5), fmt: v => v + "%", fmt2: v => v.toFixed(1) + "%", thresh: emptyThresh});
     $("cmpName").textContent = CMP[cmpKey] + (other.length ? "" : " (collecting data)");
     $("trendSub").textContent = "Today vs " + CMP[cmpKey].toLowerCase();
     const c = D.compare[cmpKey];
