@@ -1,4 +1,4 @@
-"""Lesson 3: the dashboard numbers in SQL (SQLite)."""
+
 import sqlite3
 
 import pandas as pd
