@@ -29,11 +29,13 @@ h1{font-size:22px;line-height:1.25;margin:0;font-weight:600}
 main{padding-block:16px 32px}
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--red);border-left-width:4px;border-radius:6px;padding:10px 14px;margin-bottom:14px}
 .banner b{font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .kpi .l{font-size:13px;color:var(--ink2)}
-.kpi .v{font-size:26px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi .c{font-size:12px;color:var(--ink2);white-space:nowrap}
+.kpi .v{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .c{font-size:12px;color:var(--ink2);line-height:1.35}
 .kpi.alert{border-color:var(--red)}
 .dn{color:var(--red)}.upc{color:var(--green)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -116,6 +118,9 @@ footer a{color:var(--blue)}
     <div><b id="bHead"></b> <span id="bBody" class="note" style="font-size:13px"></span></div>
   </div>
 
+  <div class="hd" style="margin-bottom:8px"><span class="note" style="font-size:13px">Compare with the same time:</span>
+    <div class="seg" role="group" aria-label="Compare with"><button aria-pressed="true" data-c="yesterday">Yesterday</button><button aria-pressed="false" data-c="last_week">Last week</button><button aria-pressed="false" data-c="last_month">Last month</button></div>
+  </div>
   <div class="kpis" id="kpis"></div>
 
   <div class="grid">
@@ -129,9 +134,7 @@ footer a{color:var(--blue)}
 
     <div style="display:grid;gap:14px;align-content:start">
       <section class="card">
-        <div class="hd"><h2>Empty stations through the day</h2>
-          <div class="seg" role="group" aria-label="Compare with"><button aria-pressed="false" data-c="yesterday">vs Yesterday</button><button aria-pressed="true" data-c="last_week">vs Last week</button><button aria-pressed="false" data-c="last_month">vs Last month</button></div>
-        </div>
+        <div class="hd"><h2>Empty stations through the day</h2><span class="note" id="trendSub"></span></div>
         <div class="legend"><span><i class="ln" style="background:var(--red)"></i>Today</span><span><i class="ln" style="background:var(--grey)"></i><span id="cmpName"></span></span><span><i class="ln dash"></i>Alert threshold</span></div>
         <div class="fig" style="min-height:220px"><svg id="trend" role="img" aria-label="Share of empty stations through the day"></svg><div class="tip" id="ttip"></div></div>
         <p class="note" id="trendNote"></p>
@@ -228,21 +231,30 @@ function render(D) {
     $("bBody").textContent = worst ? `Worst areas now: ${worst}.` : "";
   }
 
-  /* ---------- KPIs ---------- */
-  const cmp = D.compare.yesterday;
-  const vs = (now, key, d, unit = "") => cmp ? `<span class="${(now - cmp[key]) < 0 ? "dn" : "upc"}">${sgn(+(now - cmp[key]).toFixed(d), d)}${unit}</span> vs yesterday` : "vs yesterday: collecting data";
-  const vsBad = (now, key, d, unit = "") => cmp ? `<span class="${(now - cmp[key]) > 0 ? "dn" : "upc"}">${sgn(+(now - cmp[key]).toFixed(d), d)}${unit}</span> vs yesterday` : "vs yesterday: collecting data";
+  /* ---------- KPIs (follow the comparison switch) ---------- */
   const emptyRule = D.rules.find(r => r.metric === "pct_empty");
-  const kp = [
-    ["Bikes available", n0(K.bikes), vs(K.bikes, "bikes_then", 0)],
-    ["E-bikes available", n0(K.ebikes), vs(K.ebikes, "ebikes_then", 0)],
-    ["Stations reporting", n0(K.stations), `${n0(K.unavailable_docks)} docks out of service`],
-    ["Stations empty", K.pct_empty.toFixed(1) + "%", vsBad(K.pct_empty, "pct_empty_then", 1, " pts"), emptyRule && emptyRule.firing],
-    ["Stations full", K.pct_full.toFixed(1) + "%", vsBad(K.pct_full, "pct_full_then", 1, " pts")],
-    ["Bikes ready / station", K.bikes_per_station.toFixed(1), "average across stations"],
-    ["Slots free / station", K.slots_per_station.toFixed(1), `${n0(K.empty_docks)} free docks in total`],
-  ];
-  $("kpis").innerHTML = kp.map(([l, v, c, a]) => `<div class="kpi${a ? " alert" : ""}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="c">${c}</div></div>`).join("");
+  const CLAB = {yesterday: "yesterday", last_week: "last week", last_month: "last month"};
+  let cmpKey = "yesterday";
+  const renderKpis = () => {
+    const c = D.compare[cmpKey], L = CLAB[cmpKey];
+    const vs = (now, key, d, unit, lowerIsBad) => {
+      if (!c) return `vs ${L}: collecting data`;
+      const diff = +(now - c[key]).toFixed(d), bad = lowerIsBad ? diff < 0 : diff > 0;
+      return `<span class="${diff === 0 ? "" : bad ? "dn" : "upc"}">${sgn(diff, d)}${unit}</span> vs ${L}`;
+    };
+    const kp = [
+      ["Bikes available", n0(K.bikes), vs(K.bikes, "bikes_then", 0, "", true)],
+      ["E-bikes available", n0(K.ebikes), vs(K.ebikes, "ebikes_then", 0, "", true)],
+      ["Stations reporting", n0(K.stations), `${n0(K.unavailable_docks)} docks out of use`],
+      ["Stations empty", K.pct_empty.toFixed(1) + "%", vs(K.pct_empty, "pct_empty_then", 1, " pts", false), emptyRule && emptyRule.firing],
+      ["Stations full", K.pct_full.toFixed(1) + "%", vs(K.pct_full, "pct_full_then", 1, " pts", false)],
+      ["Slots free", n0(K.empty_docks), vs(K.empty_docks, "empty_docks_then", 0, "", true)],
+      ["Bikes per station", K.bikes_per_station.toFixed(1), "average"],
+      ["Slots per station", K.slots_per_station.toFixed(1), "average"],
+    ];
+    $("kpis").innerHTML = kp.map(([l, v, cc, a]) => `<div class="kpi${a ? " alert" : ""}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="c">${cc}</div></div>`).join("");
+  };
+  renderKpis();
 
   /* ---------- map ---------- */
   const S = D.stations, map = $("map"), mtip = $("mtip");
@@ -301,7 +313,6 @@ function render(D) {
     svg.querySelector(".hit").addEventListener("mouseleave", () => { tip.style.display = "none"; cx.setAttribute("opacity", 0); });
   };
   const pts = (rows, f) => rows.map(r => [hours(r.time), f(r)]);
-  let cmpKey = "last_week";
   const drawTrend = () => {
     const today = pts(D.day.today, r => r.pct_empty), other = pts(D.day[cmpKey], r => r.pct_empty);
     const top = Math.max(20, ...today.map(p => p[1]), ...other.map(p => p[1]), emptyRule ? emptyRule.threshold : 0);
@@ -309,11 +320,12 @@ function render(D) {
     lineChart($("trend"), $("ttip"), [{pts: today, c: "var(--red)", w: 2.2, name: "Today", dot: true}, {pts: other, c: "var(--grey)", w: 1.5, name: CMP[cmpKey]}],
       {ymax, ticks: Array.from({length: ymax / 5 + 1}, (_, i) => i * 5), fmt: v => v + "%", fmt2: v => v.toFixed(1) + "%", thresh: emptyRule ? emptyRule.threshold : null});
     $("cmpName").textContent = CMP[cmpKey] + (other.length ? "" : " (collecting data)");
+    $("trendSub").textContent = "Today vs " + CMP[cmpKey].toLowerCase();
     const c = D.compare[cmpKey];
     $("trendNote").textContent = c ? `Now ${K.pct_empty.toFixed(1)}% empty vs ${c.pct_empty_then.toFixed(1)}% ${CMP[cmpKey].toLowerCase()} at the same time (${sgn(+(K.pct_empty - c.pct_empty_then).toFixed(1), 1)} pts).`
                                    : `${CMP[cmpKey]}: not enough history yet. This fills in automatically.`;
   };
-  document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { cmpKey = b.dataset.c; press("[data-c]", "c", cmpKey); drawTrend(); }));
+  document.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { cmpKey = b.dataset.c; press("[data-c]", "c", cmpKey); renderKpis(); drawTrend(); }));
   const drawBikes = () => {
     const cl = pts(D.day.today, r => r.bikes - r.ebikes), eb = pts(D.day.today, r => r.ebikes);
     const top = Math.ceil(Math.max(2000, ...cl.map(p => p[1])) * 1.15 / 2000) * 2000;
