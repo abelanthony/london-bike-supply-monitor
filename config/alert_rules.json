@@ -1,0 +1,6 @@
+[
+  {"id": "empty_high",  "name": "Stations empty above 12%",          "metric": "pct_empty",   "op": ">", "threshold": 12},
+  {"id": "full_high",   "name": "Stations full above 10%",           "metric": "pct_full",    "op": ">", "threshold": 10},
+  {"id": "ebikes_low",  "name": "E-bikes below 400",                 "metric": "ebikes",      "op": "<", "threshold": 400},
+  {"id": "tube_severe", "name": "2 or more Tube lines severely delayed", "metric": "tube_severe", "op": ">", "threshold": 1}
+]
