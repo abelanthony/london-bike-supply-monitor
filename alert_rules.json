@@ -1,0 +1,6 @@
+[
+  {"id": "empty_high",  "metric": "pct_empty",   "op": ">", "threshold": 12},
+  {"id": "full_high",   "metric": "pct_full",    "op": ">", "threshold": 10},
+  {"id": "ebikes_low",  "metric": "ebikes",      "op": "<", "threshold": 400},
+  {"id": "tube_severe", "metric": "tube_severe", "op": ">", "threshold": 1}
+]
