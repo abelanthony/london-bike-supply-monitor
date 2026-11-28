@@ -146,7 +146,7 @@ footer a{color:var(--blue)}
     <div style="display:grid;gap:14px;align-content:start">
       <section class="card">
         <div class="hd"><h2>Empty stations through the day</h2><span class="note" id="trendSub"></span></div>
-        <div class="legend"><span><i class="ln" style="background:var(--red)"></i>Today</span><span><i class="ln" style="background:var(--grey)"></i><span id="cmpName"></span></span><span><i class="ln dash"></i>Alert threshold</span></div>
+        <div class="legend"><span><i class="ln" style="background:var(--red)"></i>Today</span><span><i class="ln" style="background:var(--grey)"></i><span id="cmpName"></span></span></div>
         <div class="fig" style="min-height:220px"><svg id="trend" role="img" aria-label="Share of empty stations through the day"></svg><div class="tip" id="ttip"></div></div>
         <p class="note" id="trendNote"></p>
       </section>
@@ -360,10 +360,10 @@ function render(D) {
   const pts = (rows, f) => rows.map(r => [hours(r.time), f(r)]);
   const drawTrend = () => {
     const today = pts(D.day.today, r => r.pct_empty), other = pts(D.day[cmpKey], r => r.pct_empty);
-    const top = Math.max(20, ...today.map(p => p[1]), ...other.map(p => p[1]), emptyThresh ?? 0);
+    const top = Math.max(20, ...today.map(p => p[1]), ...other.map(p => p[1]));
     const ymax = Math.ceil(top / 5) * 5;
     lineChart($("trend"), $("ttip"), [{pts: today, c: "var(--red)", w: 2.2, name: "Today", dot: true}, {pts: other, c: "var(--grey)", w: 1.5, name: CMP[cmpKey]}],
-      {ymax, ticks: Array.from({length: ymax / 5 + 1}, (_, i) => i * 5), fmt: v => v + "%", fmt2: v => v.toFixed(1) + "%", thresh: emptyThresh});
+      {ymax, ticks: Array.from({length: ymax / 5 + 1}, (_, i) => i * 5), fmt: v => v + "%", fmt2: v => v.toFixed(1) + "%", thresh: null});
     $("cmpName").textContent = CMP[cmpKey] + (other.length ? "" : " (collecting data)");
     $("trendSub").textContent = "Today vs " + CMP[cmpKey].toLowerCase();
     const c = D.compare[cmpKey];
