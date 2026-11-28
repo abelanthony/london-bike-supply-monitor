@@ -151,7 +151,7 @@ def run_alerts(latest, rules, areas_now):
             state[rule["id"]] = broken
 
         results.append({"id": rule["id"], "name": rule["name"], "metric": rule["metric"],    # no email: this is public
-                        "area": rule.get("area", "All London"),
+                        "area": rule.get("area", "All London"), "op": rule["op"], "threshold": float(rule["threshold"]),
                         "value": None if value is None else float(value), "firing": broken})
     save_state(state)
     return results
