@@ -1,4 +1,4 @@
-"""Lesson 5: package every number the page needs into docs/dashboard.json."""
+
 import json
 import os
 
