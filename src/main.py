@@ -1,12 +1,3 @@
-"""One run of the pipeline. GitHub Actions runs this every 15 minutes.
-
-    python -m src.main
-
-1. take a snapshot from TfL           (Lessons 1-2)
-2. load the history into SQLite        (Lesson 3)
-3. check the alert rules               (Lesson 4)
-4. write docs/dashboard.json           (Lesson 5)
-"""
 from src import alerts, build_dashboard, queries, snapshot, tfl
 
 
