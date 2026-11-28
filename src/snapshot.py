@@ -1,4 +1,3 @@
-"""Lesson 2: summarise each reading and save it to the history files."""
 import os
 
 import pandas as pd
