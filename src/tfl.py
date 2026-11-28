@@ -1,4 +1,3 @@
-"""Lesson 1: get live data from TfL."""
 import os
 
 import pandas as pd
@@ -13,7 +12,6 @@ def _params():
 
 
 def get_stations():
-    """Call TfL and return one row per working docking station."""
     data = requests.get(f"{TFL}/BikePoint", params=_params(), timeout=60).json()
     rows = []
     for p in data:
@@ -37,11 +35,10 @@ def get_stations():
 
 
 def get_tube_status():
-    """Current status of every Tube line, e.g. Central: Severe delays."""
     data = requests.get(f"{TFL}/Line/Mode/tube/Status", params=_params(), timeout=60).json()
     lines = []
     for line in data:
         statuses = line.get("lineStatuses") or [{}]
-        worst = min(statuses, key=lambda s: s.get("statusSeverity", 10))   # lower number = worse
+        worst = min(statuses, key=lambda s: s.get("statusSeverity", 10))
         lines.append({"line": line["name"], "status": worst.get("statusSeverityDescription", "Unknown")})
     return lines
