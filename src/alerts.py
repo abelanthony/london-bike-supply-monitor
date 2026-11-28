@@ -1,8 +1,3 @@
-"""Lesson 4: alert rules, fire once / clear once, Telegram + email.
-
-Secrets come from environment variables (GitHub Actions secrets), not Colab's userdata.
-If a secret is missing, that channel is skipped instead of crashing the run.
-"""
 import json
 import os
 import smtplib
@@ -26,15 +21,12 @@ LABEL = {
 
 
 def describe(rule):
-    """Human-readable rule name, e.g. 'Clapham: stations empty above 20%'."""
     text = LABEL[rule["metric"]](rule)
     area = rule.get("area") or "All London"
     return f"{'London' if area == 'All London' else area}: {text}"
 
 
 def load_rules():
-    """Rules come from the Google Sheet (Lesson 7). Without it, use config/alert_rules.json.
-    Returns None if the sheet can't be reached, so this run skips alerts instead of guessing."""
     url, key = os.environ.get("SHEET_URL"), os.environ.get("SHEET_KEY")
     if url and key:
         try:
@@ -69,7 +61,7 @@ def send_telegram(text):
 def send_email(subject, body, to=None):
     sender = os.environ.get("GMAIL_ADDRESS")
     password = os.environ.get("GMAIL_APP_PASSWORD")
-    to = to or os.environ.get("ALERT_EMAIL_TO")          # no recipient given → send to you
+    to = to or os.environ.get("ALERT_EMAIL_TO")          
     if not (sender and password and to):
         print("Email not set up, skipped")
         return False
