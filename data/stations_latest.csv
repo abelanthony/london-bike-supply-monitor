@@ -6,7 +6,7 @@ BikePoints_4,"St. Chad's Street, King's Cross",King's Cross,51.530059,-0.120973,
 BikePoints_5,"Sedding Street, Sloane Square",Sloane Square,51.49313,-0.156876,15,0,9,27,True,False,3
 BikePoints_6,"Broadcasting House, Marylebone",Marylebone,51.518117,-0.144228,2,0,14,18,True,False,2
 BikePoints_7,"Charlbert Street, St. John's Wood",St. John's Wood,51.5343,-0.168074,14,3,0,16,True,False,2
-BikePoints_8,"Maida Vale, Maida Vale",Maida Vale,51.529857,-0.183486,19,5,15,39,True,False,5
+BikePoints_8,"Maida Vale, Maida Vale",Maida Vale,51.529857,-0.183486,18,4,15,39,True,False,6
 BikePoints_9,"New Globe Walk, Bankside",Bankside,51.507385,-0.09644,9,1,10,19,True,False,0
 BikePoints_10,"Park Street, Bankside",Bankside,51.505974,-0.092754,2,0,15,18,True,False,1
 BikePoints_11,"Brunswick Square, Bloomsbury",Bloomsbury,51.523951,-0.122502,8,1,16,24,True,False,0
@@ -173,7 +173,7 @@ BikePoints_193,"Bankside Mix, Bankside",Bankside,51.505817,-0.100186,1,0,58,60,T
 BikePoints_194,"Hop Exchange, The Borough",The Borough,51.504627,-0.091773,2,0,52,56,True,False,2
 BikePoints_195,"Milroy Walk, South Bank",South Bank,51.507244,-0.106237,24,0,4,30,True,False,2
 BikePoints_196,"Union Street, The Borough",The Borough,51.503688,-0.098497,3,1,13,17,True,False,1
-BikePoints_197,"Stamford Street, South Bank",South Bank,51.505569,-0.111606,8,0,18,27,True,False,1
+BikePoints_197,"Stamford Street, South Bank",South Bank,51.505569,-0.111606,7,0,19,27,True,False,1
 BikePoints_199,"Great Tower Street, Monument",Monument,51.510484,-0.082989,0,0,21,24,True,False,3
 BikePoints_200,"LMU Commercial Road, Whitechapel",Whitechapel,51.514924,-0.066078,10,1,4,14,True,False,0
 BikePoints_201,"Dorset Square, Marylebone",Marylebone,51.522596,-0.161113,10,0,1,16,True,False,5
@@ -239,7 +239,7 @@ BikePoints_263,"St. Mary Axe, Aldgate",Aldgate,51.514225,-0.08066,0,0,19,21,True
 BikePoints_264,"Tysoe Street, Clerkenwell",Clerkenwell,51.526443,-0.109256,17,1,0,20,True,False,3
 BikePoints_265,"Southwick Street, Paddington",Paddington,51.515953,-0.169249,12,2,0,17,True,False,5
 BikePoints_266,"Queen's Gate (North), Kensington",Kensington,51.501026,-0.180246,0,0,40,41,True,False,1
-BikePoints_267,"Regency Street, Westminster",Westminster,51.49206,-0.132224,9,1,7,22,True,False,6
+BikePoints_267,"Regency Street, Westminster",Westminster,51.49206,-0.132224,10,1,6,22,True,False,6
 BikePoints_269,"Empire Square, The Borough",The Borough,51.500823,-0.08974,26,0,19,46,True,False,1
 BikePoints_271,"London Zoo,  The Regent's Park",The Regent's Park,51.535836,-0.156285,15,0,17,32,True,False,0
 BikePoints_272,"Baylis Road, Waterloo",Waterloo,51.501444,-0.110699,12,0,7,22,True,False,3
@@ -284,7 +284,7 @@ BikePoints_313,"Wells Street, Fitzrovia",Fitzrovia,51.517344,-0.138072,1,0,33,38
 BikePoints_314,"Tyers Gate, Bermondsey",Bermondsey,51.500889,-0.083159,1,0,30,36,True,False,5
 BikePoints_315,"The Tennis Courts, The Regent's Park",The Regent's Park,51.525367,-0.153463,11,5,4,16,True,False,1
 BikePoints_316,"Warwick Row, Westminster",Westminster,51.497998,-0.14296,1,0,16,21,True,False,4
-BikePoints_317,"Dickens Square, Borough",Borough,51.496791,-0.093913,12,0,18,32,True,False,2
+BikePoints_317,"Dickens Square, Borough",Borough,51.496791,-0.093913,13,0,17,32,True,False,2
 BikePoints_318,"Sackville Street, Mayfair",Mayfair,51.510048,-0.138846,4,0,10,18,True,False,4
 BikePoints_319,"Baldwin Street, St. Luke's",St. Luke's,51.527025,-0.088542,4,3,7,21,True,False,10
 BikePoints_320,"Queen Mother Sports Centre, Victoria",Victoria,51.493573,-0.139956,15,0,7,26,True,False,4
@@ -295,7 +295,7 @@ BikePoints_324,"Ontario Street, Elephant & Castle",Elephant & Castle,51.49652,-0
 BikePoints_326,"Graham Street, Angel",Angel,51.532661,-0.099981,20,2,1,26,True,False,5
 BikePoints_327,"Westbourne Green, Westbourne",Westbourne,51.522168,-0.192814,4,2,16,21,True,False,1
 BikePoints_328,"New North Road 2, Hoxton",Hoxton,51.53114,-0.086016,8,1,13,22,True,False,1
-BikePoints_329,"Prince Albert Road, The Regent's Park",The Regent's Park,51.535892,-0.160854,17,2,2,24,True,False,5
+BikePoints_329,"Prince Albert Road, The Regent's Park",The Regent's Park,51.535892,-0.160854,16,2,3,24,True,False,5
 BikePoints_330,"Eastbourne Mews, Paddington",Paddington,51.516417,-0.179135,11,2,19,34,True,False,4
 BikePoints_331,"Bunhill Row, Moorgate",Moorgate,51.520858,-0.089887,0,0,25,30,True,False,5
 BikePoints_332,"Nevern Place, Earl's Court",Earl's Court,51.493343,-0.194757,16,0,3,20,True,False,1
@@ -313,7 +313,7 @@ BikePoints_348,"Grosvenor Square, Mayfair",Mayfair,51.51217,-0.150481,6,0,10,17,
 BikePoints_349,"St. George Street, Mayfair",Mayfair,51.51196,-0.142783,0,0,12,18,True,False,6
 BikePoints_350,"Queen's Gate, Kensington Gardens",Kensington Gardens,51.501715,-0.179854,11,1,5,21,True,False,5
 BikePoints_351,"Macclesfield Rd, St Lukes",St Lukes,51.529423,-0.097122,28,6,0,28,True,False,0
-BikePoints_352,"Vauxhall Street, Vauxhall",Vauxhall,51.486965,-0.116625,14,0,5,19,True,False,0
+BikePoints_352,"Vauxhall Street, Vauxhall",Vauxhall,51.486965,-0.116625,16,0,3,19,True,False,0
 BikePoints_353,"Greycoat Street , Westminster",Westminster,51.494591,-0.134234,13,0,3,17,True,False,1
 BikePoints_354,"Northumberland Avenue, Strand",Strand,51.506767,-0.123702,5,0,31,37,True,False,1
 BikePoints_355,"Clapham Common Station, Clapham Common",Clapham Common,51.461388,-0.139221,3,3,16,21,True,False,2
@@ -486,7 +486,7 @@ BikePoints_545,"Arlington Road, Camden Town",Camden Town,51.539957,-0.145246,19,
 BikePoints_546,"New Fetter Lane, Holborn",Holborn,51.517428,-0.107987,0,0,19,21,True,False,2
 BikePoints_547,"East India DLR, Blackwall",Blackwall,51.509474,-0.002275,24,3,26,51,True,False,1
 BikePoints_548,"Westminster Bridge Road, Elephant & Castle",Elephant & Castle,51.498386,-0.107913,11,0,13,26,True,False,2
-BikePoints_549,"Gaywood  Street, Elephant & Castle",Elephant & Castle,51.49605,-0.104193,16,1,29,45,True,False,0
+BikePoints_549,"Gaywood  Street, Elephant & Castle",Elephant & Castle,51.49605,-0.104193,17,1,28,45,True,False,0
 BikePoints_550,"Harford Street, Mile End",Mile End,51.521564,-0.039264,11,0,11,23,True,False,1
 BikePoints_551,"Import Dock, Canary Wharf",Canary Wharf,51.505772,-0.01646,10,0,23,39,True,False,6
 BikePoints_552,"Watney Street, Shadwell",Shadwell,51.511542,-0.056667,7,0,20,27,True,False,0
@@ -551,14 +551,14 @@ BikePoints_620,"Surrey Lane, Battersea",Battersea,51.47518,-0.16716,13,2,10,26,T
 BikePoints_621,"Wandsworth Town Station, Wandsworth",Wandsworth,51.460864,-0.187427,8,3,25,33,True,False,0
 BikePoints_622,"Lansdowne Road, Ladbroke Grove",Ladbroke Grove,51.507481,-0.205535,13,1,13,29,True,False,3
 BikePoints_623,"Nantes Close, Wandsworth",Wandsworth,51.46193,-0.180791,1,0,21,22,True,False,0
-BikePoints_624,"Courland Grove, Wandsworth Road",Wandsworth Road,51.472918,-0.132102,15,0,23,40,True,False,2
+BikePoints_624,"Courland Grove, Wandsworth Road",Wandsworth Road,51.472918,-0.132102,17,0,21,40,True,False,2
 BikePoints_625,"Queen's Circus, Battersea Park",Battersea Park,51.477619,-0.149551,22,0,0,28,True,False,6
 BikePoints_626,"Normand Park, West Kensington",West Kensington,51.484386,-0.204815,14,1,6,24,True,False,4
 BikePoints_627,"Holden Street, Battersea",Battersea,51.46879,-0.15823,5,1,15,20,True,False,0
 BikePoints_628,"William Morris Way, Sands End",Sands End,51.468819,-0.184318,16,5,9,26,True,False,1
 BikePoints_629,"Morie Street, Wandsworth",Wandsworth,51.459953,-0.190184,16,2,12,28,True,False,0
 BikePoints_630,"Clarence Walk, Stockwell",Stockwell,51.470732,-0.126994,10,0,17,28,True,False,1
-BikePoints_631,"Battersea Park Road, Nine Elms",Nine Elms,51.479501,-0.14177,8,0,16,27,True,False,3
+BikePoints_631,"Battersea Park Road, Nine Elms",Nine Elms,51.479501,-0.14177,9,1,16,27,True,False,2
 BikePoints_632,"Sheepcote Lane, Battersea",Battersea,51.470538,-0.163041,18,2,9,28,True,False,1
 BikePoints_633,"Vereker Road, West Kensington",West Kensington,51.489591,-0.209378,5,0,22,32,True,False,5
 BikePoints_634,"Brook Green South, Brook Green",Brook Green,51.494347,-0.215804,9,2,21,33,True,False,3
@@ -666,7 +666,7 @@ BikePoints_737,"Fulham Broadway, Walham Green",Walham Green,51.479932,-0.194116,
 BikePoints_738,"Imperial Road, Sands End",Sands End,51.475142,-0.187278,6,0,30,37,True,False,1
 BikePoints_739,"Hortensia Road, West Brompton",West Brompton,51.481765,-0.185273,9,0,14,28,True,False,5
 BikePoints_740,"Sirdar Road, Avondale",Avondale,51.510928,-0.214594,14,0,6,20,True,False,0
-BikePoints_741,"Freston Road, Avondale",Avondale,51.512981,-0.219486,0,0,19,23,True,False,4
+BikePoints_741,"Freston Road, Avondale",Avondale,51.512981,-0.219486,1,0,18,23,True,False,4
 BikePoints_742,"Blenheim Crescent, Ladbroke Grove",Ladbroke Grove,51.515108,-0.208565,19,1,0,22,True,False,3
 BikePoints_743,"Oxford Road, Putney",Putney,51.460792,-0.212607,1,0,16,20,True,False,3
 BikePoints_744,"Ingrave Street, Clapham Junction",Clapham Junction,51.467454,-0.172293,24,1,4,30,True,False,2
@@ -733,7 +733,7 @@ BikePoints_811,"Westferry Circus, Canary Wharf",Canary Wharf,51.505703,-0.027772
 BikePoints_812,"Here East North, Queen Elizabeth Olympic Park",Queen Elizabeth Olympic Park,51.548731,-0.022606,18,0,9,28,True,False,1
 BikePoints_813,"New Spring Gardens Walk, Vauxhall",Vauxhall,51.487807,-0.122759,16,1,15,33,True,False,2
 BikePoints_814,"Clapham Road, Lingham Street, Stockwell",Stockwell,51.471433,-0.12367,10,2,19,30,True,False,1
-BikePoints_815,"Lambeth Palace Road, Waterloo",Waterloo,51.500089,-0.116628,28,1,4,35,True,False,3
+BikePoints_815,"Lambeth Palace Road, Waterloo",Waterloo,51.500089,-0.116628,27,1,5,35,True,False,3
 BikePoints_816,"Here East South, Queen Elizabeth Olympic Park",Queen Elizabeth Olympic Park,51.546532,-0.020597,14,0,4,20,True,False,2
 BikePoints_818,"Westminster Pier, Westminster",Westminster,51.501513,-0.123823,3,0,20,27,True,False,4
 BikePoints_819,"Belvedere Road 2, South Bank",South Bank,51.50621,-0.114842,10,0,27,38,True,False,1
@@ -795,5 +795,5 @@ BikePoints_857,"Strand, Strand",Strand,51.512582,-0.115057,0,0,33,35,True,False,
 BikePoints_79,"Arundel Street, Temple",Temple,51.511726,-0.113855,5,0,13,18,True,False,0
 BikePoints_427,"Cheapside, Bank",Bank,51.51397,-0.09294,1,0,41,43,True,False,1
 BikePoints_783,"Monier Road, Hackney Wick",Hackney Wick,51.540311,-0.02163,15,5,12,27,True,False,0
-BikePoints_182,"Bell Street , Marylebone",Marylebone,51.522029,-0.165842,12,1,2,18,True,False,4
+BikePoints_182,"Bell Street , Marylebone",Marylebone,51.522029,-0.165842,13,1,1,18,True,False,4
 BikePoints_581,"New Cavendish Street, Marylebone",Marylebone,51.519167,-0.147983,7,0,10,18,True,False,1
