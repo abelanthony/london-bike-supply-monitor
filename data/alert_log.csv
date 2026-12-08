@@ -22,3 +22,4 @@ ts,rule_id,rule_name,event,value
 2026-12-08 09:00:00+00:00,empty_high,London: stations empty above 12%,opened,12.83
 2026-12-08 09:30:00+00:00,ebikes_low,London: e-bikes below 400,cleared,404
 2026-12-08 10:00:00+00:00,full_high,London: stations full above 10%,opened,11.45
+2026-12-08 11:00:00+00:00,full_high,London: stations full above 10%,cleared,9.94
