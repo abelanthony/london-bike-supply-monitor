@@ -50,3 +50,4 @@ ts,rule_id,rule_name,event,value
 2026-12-15 10:00:00+00:00,empty_high,London: stations empty above 12%,cleared,11.31
 2026-12-15 10:15:00+00:00,empty_high,London: stations empty above 12%,opened,12.56
 2026-12-15 10:15:00+00:00,full_high,London: stations full above 10%,opened,10.3
+2026-12-15 10:45:00+00:00,full_high,London: stations full above 10%,cleared,9.67
